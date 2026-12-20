@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function () {
   ----------------------------------------------------------------*/
   function setupActiveNavLink() {
     var sections = document.querySelectorAll('section[id]');
-    var navLinks = document.querySelectorAll('.nav-link');
+    var navLinks = document.querySelectorAll('.nav-link[href^="#"]');
     if (!sections.length || !navLinks.length) return;
 
     var headerHeight = document.getElementById('siteHeader').offsetHeight;

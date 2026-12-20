@@ -82,6 +82,32 @@ body {
   text-align: center;
 }
 .about .section-lead { text-align: left; margin-left: 0; }
+
+.page-intro {
+  padding: 48px 0;
+  background: var(--blue-deep);
+  text-align: center;
+}
+.page-intro .section-inner { max-width: 860px; }
+.page-intro__eyebrow {
+  color: var(--yellow);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.page-intro h1 {
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.page-intro .section-inner > p:last-child {
+  color: #C9D4EA;
+  font-size: 1.05rem;
+}
  
 /* aside css */
 .social-aside {
@@ -572,6 +598,76 @@ body {
 }
 .program-card__body p { color: var(--ink-soft); font-size: 0.95rem; }
 
+/* ---------- Academy blog ---------- */
+.blog { padding: 72px 0 90px; }
+.blog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.blog-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-bottom: 4px solid var(--blue);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.blog-card:nth-child(2) { border-bottom-color: var(--red); }
+.blog-card:nth-child(3) { border-bottom-color: var(--yellow-deep); }
+.blog-card__media { aspect-ratio: 16 / 10; border: 0; border-radius: 0; }
+.blog-card__body { padding: 22px 22px 26px; }
+.blog-card__category {
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.blog-card h2 {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.blog-card__body > p:last-child { color: var(--ink-soft); font-size: 0.95rem; }
+.blog-card .link-more { margin-top: 16px; }
+.blog-article { padding: 48px 0 90px; }
+.blog-article__inner { max-width: 860px; }
+.blog-article__back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--blue);
+  font-weight: 700;
+}
+.blog-article__back:hover { color: var(--red); }
+.blog-article__image {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+}
+.blog-article__body h2 {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin: 30px 0 10px;
+}
+.blog-article__body p {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+.blog-article__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
 /* ---------- 8. Training visual grid ---------- */
 .training { padding: 90px 0; }
 .training__grid {
@@ -1017,6 +1113,7 @@ body {
   .about__media { aspect-ratio: 16 / 10; }
   .executive__grid { grid-template-columns: repeat(2, 1fr); }
   .programs__grid { grid-template-columns: repeat(2, 1fr); }
+  .blog__grid { grid-template-columns: repeat(2, 1fr); }
   .why-us__grid { grid-template-columns: repeat(3, 1fr); }
   .festival-cards { grid-template-columns: 1fr; }
   .contact__grid { grid-template-columns: 1fr; gap: 40px; }
@@ -1036,6 +1133,7 @@ body {
   .stat:nth-child(2)::after { display: none; }
   .stat:not(:last-child)::after { display: none; }
   .programs__grid { grid-template-columns: 1fr; }
+  .blog__grid { grid-template-columns: 1fr; }
   .training__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
   .festivals__past-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery__grid { grid-template-columns: repeat(2, 1fr); }

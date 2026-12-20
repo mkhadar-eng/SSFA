@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Soccer Stars Football Academy</title>
+  <meta name="description" content="Contact Soccer Stars Football Academy in Kampala, Uganda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body data-page="contact">
+  <div id="siteHeaderMount"></div>
+  <main>
+<section class="contact" id="contact">
+    <div class="section-inner contact__grid">
+      <div class="contact__form-wrap">
+        <h2 class="section-title">Get In Touch</h2>
+        <p>Have a question about joining, festivals, or how to support the academy? Send us a message.</p>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-row">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+            <span class="form-error" data-error-for="fullName"></span>
+          </div>
+
+          <div class="form-row form-row--split">
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+              <span class="form-error" data-error-for="email"></span>
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+256 700 000 000" required>
+              <span class="form-error" data-error-for="phone"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="playerAge">Player Age</label>
+            <input type="number" id="playerAge" name="playerAge" min="3" max="19" placeholder="e.g. 10" required>
+            <span class="form-error" data-error-for="playerAge"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us a little about your enquiry" required></textarea>
+            <span class="form-error" data-error-for="message"></span>
+          </div>
+
+          <button type="submit" class="btn btn--red btn--lg">Submit</button>
+          <p class="form-success" id="formSuccess" role="status"></p>
+        </form>
+      </div>
+
+      <div class="contact__info">
+        <h3>Academy Details</h3>
+        <ul class="contact-details">
+          <li><strong>Phone</strong><span><a href="tel:+256708825352">+256 708 285 352 </a></span></li>
+          <li><strong>Email</strong><span><a href="mailto:soccerstarsacademyugan@gmail.com">soccerstarsacademyugan@gmail.com</a></span></li>
+          <li><strong>Location</strong><span>Blue Park Stadium Lubiri, Kampala, Uganda </span></li>
+          <li><strong>Training Days</strong><span>Saturday, Monday, Wednesday &amp; Saturdays</span></li>
+        </ul>
+
+        <div class="img-frame contact__map" data-label="Map placeholder — embed Google Maps here">
+          <div class="map-placeholder"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d390.1094963511724!2d32.57152361211917!3d0.30406676941569766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sug!4v1789895582748!5m2!1sen!2sug" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <div id="siteFooterMount"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
