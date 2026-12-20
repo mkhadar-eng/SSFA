@@ -1,7 +1,7 @@
 /* =====================================================================
    SOCCER STARS FOOTBALL ACADEMY — STYLESHEET
    Palette is limited to three brand colours taken from the academy crest:
-   yellow, blue and red. No gradients are used anywhere in this file.
+   yellow, blue and red. Gradients are reserved for image effects.
    ===================================================================== */
 
 /* ---------- 1. Design tokens ---------- */
@@ -126,7 +126,7 @@ body {
     display: grid;
     place-items: center;
     border-radius: 1rem;
-    background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+    background: #ffffff;
     border: 1px solid rgba(117,119,126,0.12);
     box-shadow: 0 10px 24px rgba(10,29,55,0.1);
     transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -135,7 +135,7 @@ body {
   .social-chip:hover {
     transform: translateY(-4px) scale(1.05);
     box-shadow: 0 14px 30px rgba(10,29,55,0.16);
-    background: linear-gradient(135deg, #f0feff 0%, #ffffff 100%);
+    background: #f0feff;
   }
 
   .social-chip img {
@@ -597,6 +597,12 @@ body {
   margin-bottom: 8px;
 }
 .program-card__body p { color: var(--ink-soft); font-size: 0.95rem; }
+.program-card__body .program-card__schedule {
+  color: var(--blue);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
 
 /* ---------- Academy blog ---------- */
 .blog { padding: 72px 0 90px; }
