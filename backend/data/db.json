@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "hash": "$2a$10$t7kKIOSECVMDJZv0VUb5Q.P/pcT4muihcaFOO1rAZjGvOTyMBZm3i",
+      "mustChange": true
+    }
+  ],
+  "settings": {},
+  "gallery": [
+    {
+      "id": 3,
+      "title": "",
+      "category": "Training",
+      "image": "/uploads/fc8f1057dd549b590aaca354.jpg",
+      "createdAt": "2026-12-20T14:57:05.217Z"
+    },
+    {
+      "id": 2,
+      "title": "",
+      "category": "Training",
+      "image": "/uploads/78a265cf90350d3475f9edbe.jpg",
+      "createdAt": "2026-12-20T14:56:49.268Z"
+    }
+  ],
+  "events": [],
+  "programs": [],
+  "messages": [
+    {
+      "id": 1,
+      "name": "MUKHTAR ABDULLAHI",
+      "email": "aqaldigitalagency@gmail.com",
+      "phone": "+256702738399",
+      "playerAge": "3",
+      "message": "we want to join",
+      "read": true,
+      "createdAt": "2026-12-20T14:58:30.041Z"
+    }
+  ],
+  "cmsManaged": {
+    "gallery": true
+  }
+}

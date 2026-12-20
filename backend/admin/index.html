@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSFA Dashboard</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="app"><nav id="nav"></nav><section class="pane" id="main"></section></div>
+<dialog id="dlg"><form id="form" method="dialog"></form></dialog><div class="toast" id="toast" hidden></div>
+<script>
+// Add a field here and it appears in the dashboard. Keep names in sync with COLS in server.js.
+const TYPES={
+ gallery:{label:'Gallery',one:'photo',img:true,fields:[['title','Caption'],['category','Category','select',['Training','Matches','Festivals','Players','Other']]]},
+ events:{label:'Festivals & events',one:'event',img:true,fields:[['title','Event name'],['date','Date','date'],['location','Location'],['status','Status','select',['Upcoming','Past']],['description','Description','textarea']]},
+ programs:{label:'Programs',one:'program',img:true,fields:[['title','Program name'],['ageGroup','Age group'],['schedule','Schedule'],['description','Description','textarea']]}};
+const SETTINGS=[['siteName','Academy name'],['tagline','Tagline'],['heroTitle','Homepage headline'],['heroSubtitle','Homepage sub-headline','textarea'],['aboutText','About text','textarea'],
+ ['phone','Phone'],['whatsapp','WhatsApp number (digits only)'],['email','Email'],['address','Address'],['facebook','Facebook link'],['instagram','Instagram link'],['youtube','YouTube link']];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{toast_.textContent=t;toast_.hidden=false;setTimeout(()=>toast_.hidden=true,2500)};const toast_=$('#toast');
+async function api(p,o={}){const r=await fetch('/api/'+p,o);if(r.status===401){location.href='/admin/login.html';throw 0}
+ const d=await r.json().catch(()=>({}));if(!r.ok){toast(d.error||'Something went wrong');throw new Error(d.error)}return d}
+const json=(m,b)=>({method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+let stats={};
+async function nav(){stats=await api('stats');const on=location.hash.slice(1)||'home';
+ const L=[['home','Overview'],...Object.entries(TYPES).map(([k,v])=>[k,v.label]),['messages','Messages'+(stats.unread?` <span class=badge>${stats.unread}</span>`:'')],['settings','Site details'],['account','Account']];
+ $('#nav').innerHTML='<b>SSFA Dashboard</b>'+L.map(([k,l])=>`<a href="#${k}" class="${on===k?'on':''}">${l}</a>`).join('')+'<span class=sp></span><a href="/" target="_blank">View website</a><a href="#" id="out">Log out</a>';
+ $('#out').onclick=async e=>{e.preventDefault();await api('logout',{method:'POST'});location.href='/admin/login.html'}}
+const VIEWS={
+ async home(){return `<h1>Overview</h1><div class=stats>${[['gallery','Photos'],['events','Events'],['programs','Programs'],['messages','Messages'],['unread','Unread']].map(([k,l])=>`<div class=stat><b>${stats[k]}</b>${l}</div>`).join('')}</div>
+  <div class=panel style="margin-top:1rem"><h3>How updating works</h3><p>Open a section, press Add, fill the form and upload a picture. It shows on the website straight away.</p></div>`},
+ async list(k){const T=TYPES[k],items=await api(k);
+  return `<div class=top><h1>${T.label}</h1><button class=btn onclick="edit('${k}')">Add ${T.one}</button></div>`+(items.length?`<div class=grid>${items.map(i=>`<div class=card>${i.image?`<img src="${i.image}" alt="">`:''}<div class=b><b>${esc(i.title)||'Untitled'}</b><small>${esc(i.date||i.category||i.ageGroup)}</small><small>${esc(i.status||i.location||i.schedule)}</small></div><div class=a><button class="btn sm ghost" onclick="edit('${k}',${i.id})">Edit</button><button class="btn sm danger" onclick="del('${k}',${i.id})">Delete</button></div></div>`).join('')}</div>`:`<div class=empty>Nothing here yet. Press <b>Add ${T.one}</b> to start.</div>`)},
+ async messages(){const ms=await api('messages');return `<h1>Messages</h1>`+(ms.length?ms.map(m=>`<div class="panel msg ${m.read?'':'new'}"><b>${esc(m.name)}</b> <small>${new Date(m.createdAt).toLocaleString()}</small><br><small>${esc(m.email)} ${esc(m.phone)}${m.playerAge?` · Player age ${esc(m.playerAge)}`:''}</small><p>${esc(m.message)}</p>
+  <button class="btn sm ghost" onclick="mark(${m.id},${!m.read})">${m.read?'Mark unread':'Mark read'}</button> <button class="btn sm danger" onclick="del('messages',${m.id})">Delete</button></div>`).join(''):`<div class=empty>No messages yet. Contact form submissions will appear here.</div>`)},
+ async settings(){const s=await api('settings');return `<h1>Site details</h1><form class=panel id=sf>${SETTINGS.map(([k,l,t])=>`<label for=s_${k}>${l}</label>${t=='textarea'?`<textarea id=s_${k} name=${k}>${esc(s[k])}</textarea>`:`<input id=s_${k} name=${k} value="${esc(s[k])}">`}`).join('')}<p><button class=btn>Save changes</button></p></form>`},
+ async account(){return `<h1>Account</h1><form class=panel id=af><label for=a_u>New username (optional)</label><input id=a_u name=username><label for=a_c>Current password</label><input id=a_c name=current type=password required><label for=a_p>New password (8+ characters)</label><input id=a_p name=password type=password><p><button class=btn>Save changes</button></p></form>`}};
+async function show(){await nav();const k=location.hash.slice(1)||'home';$('#main').innerHTML=await(TYPES[k]?VIEWS.list(k):VIEWS[k]())
+ if(k==='settings')sf.onsubmit=async e=>{e.preventDefault();await api('settings',json('PUT',Object.fromEntries(new FormData(sf))));toast('Saved')}
+ if(k==='account')af.onsubmit=async e=>{e.preventDefault();await api('account',json('POST',Object.fromEntries([...new FormData(af)].filter(x=>x[1]))));toast('Saved');af.reset()}}
+async function edit(k,id){const T=TYPES[k],it=id?(await api(k)).find(x=>x.id==id):{};
+ form.innerHTML=`<h2>${id?'Edit':'Add'} ${T.one}</h2>`+T.fields.map(([n,l,t,o])=>`<label for=f_${n}>${l}</label>`+(t=='textarea'?`<textarea id=f_${n} name=${n}>${esc(it[n])}</textarea>`:t=='select'?`<select id=f_${n} name=${n}>${o.map(x=>`<option ${it[n]==x?'selected':''}>${x}</option>`).join('')}</select>`:`<input id=f_${n} name=${n} type=${t||'text'} value="${esc(it[n])}">`)).join('')
+  +`<label for=f_image>Picture ${id?'(leave empty to keep current)':''}</label><input id=f_image name=image type=file accept="image/*"><p style="display:flex;gap:.5rem;margin-top:1rem"><button class=btn id=sv value=x>Save</button><button class="btn ghost" value=cancel formnovalidate>Cancel</button></p>`;
+ dlg.showModal();$('#sv').onclick=async e=>{e.preventDefault();const fd=new FormData(form);if(!fd.get('image').size)fd.delete('image');
+  await api(k+(id?'/'+id:''),{method:id?'PUT':'POST',body:fd});dlg.close();toast('Saved');show()}}
+async function del(k,id){if(!confirm('Delete this? This cannot be undone.'))return;await api(k+'/'+id,{method:'DELETE'});toast('Deleted');show()}
+async function mark(id,read){await api('messages/'+id,json('PATCH',{read}));show()}
+addEventListener('hashchange',show);show();
+</script></body></html>
