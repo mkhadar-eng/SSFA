@@ -237,9 +237,9 @@ document.addEventListener('DOMContentLoaded', function () {
      8. Gallery lightbox
   ----------------------------------------------------------------*/
   function setupGalleryLightbox() {
-    var items = Array.prototype.slice.call(document.querySelectorAll('.gallery__item'));
+    var grid = document.getElementById('galleryGrid');
     var lightbox = document.getElementById('lightbox');
-    if (!items.length || !lightbox) return;
+    if (!grid || !lightbox) return;
 
     var lightboxImage = document.getElementById('lightboxImage');
     var lightboxCaption = document.getElementById('lightboxCaption');
@@ -248,9 +248,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var nextBtn = document.getElementById('lightboxNext');
     var currentIndex = 0;
 
-    function openLightbox(index) {
-      currentIndex = index;
-      var item = items[currentIndex];
+    function currentItems() {
+      return Array.prototype.slice.call(grid.querySelectorAll('.gallery__item'));
+    }
+
+    function openLightbox(item) {
+      var items = currentItems();
+      currentIndex = items.indexOf(item);
+      if (currentIndex < 0) return;
       lightboxImage.src = item.getAttribute('data-full') || item.querySelector('img').src;
       lightboxImage.alt = item.querySelector('img').alt || '';
       lightboxCaption.textContent = item.getAttribute('data-caption') || '';
@@ -267,17 +272,22 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function showNext() {
+      var items = currentItems();
+      if (!items.length) return;
       currentIndex = (currentIndex + 1) % items.length;
-      openLightbox(currentIndex);
+      openLightbox(items[currentIndex]);
     }
 
     function showPrev() {
+      var items = currentItems();
+      if (!items.length) return;
       currentIndex = (currentIndex - 1 + items.length) % items.length;
-      openLightbox(currentIndex);
+      openLightbox(items[currentIndex]);
     }
 
-    items.forEach(function (item, index) {
-      item.addEventListener('click', function () { openLightbox(index); });
+    grid.addEventListener('click', function (event) {
+      var item = event.target.closest('.gallery__item');
+      if (item && grid.contains(item)) openLightbox(item);
     });
 
     closeBtn.addEventListener('click', closeLightbox);
@@ -306,6 +316,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!form) return;
 
     var successMessage = document.getElementById('formSuccess');
+    var submitButton = form.querySelector('button[type="submit"]');
 
     var validators = {
       fullName: function (value) {
@@ -321,7 +332,9 @@ document.addEventListener('DOMContentLoaded', function () {
       },
       playerAge: function (value) {
         var age = Number(value);
-        return value !== '' && age >= 3 && age <= 19 ? '' : 'Please enter an age between 3 and 19.';
+        return value !== '' && Number.isInteger(age) && age >= 3 && age <= 19
+          ? ''
+          : 'Please enter a whole number age between 3 and 19.';
       },
       message: function (value) {
         return value.trim().length >= 10 ? '' : 'Please add a short message (at least 10 characters).';
@@ -353,9 +366,10 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
       successMessage.textContent = '';
+      successMessage.classList.remove('is-error');
 
       var isFormValid = Object.keys(validators).every(function (fieldName) {
         return validateField(fieldName);
@@ -367,11 +381,39 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      // No backend is connected yet — this simply confirms submission
-      // and resets the form. Replace this block with a real request
-      // (e.g. fetch()) once a server endpoint is available.
-      successMessage.textContent = 'Thank you! Your message has been received — we will get back to you soon.';
-      form.reset();
+      submitButton.disabled = true;
+      successMessage.textContent = 'Sending your message...';
+
+      try {
+        var apiBase = (form.getAttribute('data-api-base') || '').replace(/\/$/, '');
+        var response = await fetch(apiBase + '/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: form.elements.fullName.value.trim(),
+            email: form.elements.email.value.trim(),
+            phone: form.elements.phone.value.trim(),
+            playerAge: form.elements.playerAge.value,
+            message: form.elements.message.value.trim()
+          })
+        });
+        var result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'Your message could not be sent.');
+        }
+
+        successMessage.textContent = 'Thank you! Your message has been received — we will get back to you soon.';
+        form.reset();
+      } catch (error) {
+        console.error('Contact form submission failed:', error);
+        successMessage.classList.add('is-error');
+        successMessage.textContent = error.message === 'Failed to fetch'
+          ? 'Unable to reach the server. Please try again or email us directly.'
+          : error.message;
+      } finally {
+        submitButton.disabled = false;
+      }
     });
   }
 

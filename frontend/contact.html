@@ -20,7 +20,7 @@
         <h2 class="section-title">Get In Touch</h2>
         <p>Have a question about joining, festivals, or how to support the academy? Send us a message.</p>
 
-        <form id="contactForm" class="contact-form" novalidate>
+        <form id="contactForm" class="contact-form" data-api-base="" novalidate>
           <div class="form-row">
             <label for="fullName">Full Name</label>
             <input type="text" id="fullName" name="fullName" placeholder="Your full name" required>
@@ -42,7 +42,7 @@
 
           <div class="form-row">
             <label for="playerAge">Player Age</label>
-            <input type="number" id="playerAge" name="playerAge" min="3" max="19" placeholder="e.g. 10" required>
+            <input type="number" id="playerAge" name="playerAge" min="3" max="19" step="1" placeholder="e.g. 10" required>
             <span class="form-error" data-error-for="playerAge"></span>
           </div>
 
@@ -60,9 +60,9 @@
       <div class="contact__info">
         <h3>Academy Details</h3>
         <ul class="contact-details">
-          <li><strong>Phone</strong><span><a href="tel:+256708285352">+256 708 285 352</a></span></li>
-          <li><strong>Email</strong><span><a href="mailto:soccerstarsacademyugan@gmail.com">soccerstarsacademyugan@gmail.com</a></span></li>
-          <li><strong>Location</strong><span>Blue Park Stadium Lubiri, Kampala, Uganda </span></li>
+          <li><strong>Phone</strong><span><a href="tel:+256708285352" data-cms-href="phone" data-cms-prefix="tel:" data-cms-text="phone">+256 708 285 352</a></span></li>
+          <li><strong>Email</strong><span><a href="mailto:soccerstarsacademyugan@gmail.com" data-cms-href="email" data-cms-prefix="mailto:" data-cms-text="email">soccerstarsacademyugan@gmail.com</a></span></li>
+          <li><strong>Location</strong><span data-cms-text="address">Blue Park Stadium Lubiri, Kampala, Uganda </span></li>
           <li><strong>Training Days</strong><span>Saturday, Monday, Wednesday &amp; Friday</span></li>
         </ul>
 
@@ -76,5 +76,6 @@
   <div id="siteFooterMount"></div>
   <script src="js/layout.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/cms.js"></script>
 </body>
 </html>

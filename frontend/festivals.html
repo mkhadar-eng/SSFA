@@ -19,8 +19,8 @@
       <h2 class="section-title section-title--center">Football Festivals</h2>
       <p class="section-lead">Our festivals bring several academies together for a weekend of matches, mixing competition with community.</p>
 
-      <h3 class="festivals__past-title">Past Festival Events</h3>
-      <div class="festival-cards">
+      <h3 class="festivals__past-title">Festival Events</h3>
+      <div class="festival-cards" data-cms-list="events">
         <article class="festival-card">
           <div class="festival-card__media img-frame" data-label="images/fev 1.jpeg">
             <img src="images/fev 1.jpeg" alt="Players lined up at a past festival" class="ph-img" loading="lazy" decoding="async">
@@ -46,9 +46,24 @@
               <div><dt>Location</dt><dd>Blue Park stadium, Kampala</dd></div>
               <div><dt>Age Categories</dt><dd>U7 boys and girls</dd></div>
             </dl>
-            
           </div>
         </article>
+        <template>
+          <article class="festival-card">
+            <div class="festival-card__media img-frame">
+              <img data-cms-image="{{image}}" alt="{{title}}" class="ph-img" loading="lazy" decoding="async">
+            </div>
+            <div class="festival-card__body">
+              <h3>{{title}}</h3>
+              <dl class="festival-meta">
+                <div><dt>Date</dt><dd>{{date}}</dd></div>
+                <div><dt>Location</dt><dd>{{location}}</dd></div>
+                <div><dt>Status</dt><dd>{{status}}</dd></div>
+              </dl>
+              <p>{{description}}</p>
+            </div>
+          </article>
+        </template>
       </div>
 
       <h3 class="festivals__past-title">More Moments from Past Festivals</h3>
@@ -79,5 +94,6 @@
   <div id="siteFooterMount"></div>
   <script src="js/layout.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/cms.js"></script>
 </body>
 </html>

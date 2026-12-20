@@ -19,7 +19,7 @@
       <h2 class="section-title section-title--center">Gallery</h2>
       <p class="section-lead">Moments from training, matches and festivals. Click any photo to view it larger.</p>
 
-      <div class="gallery__grid" id="galleryGrid">
+      <div class="gallery__grid" id="galleryGrid" data-cms-list="gallery">
         <!-- Each button opens the lightbox via js/script.js -->
         <button class="gallery__item img-frame" data-label="images/gallery 1.JPG" data-full="images/gallery 1.JPG" data-caption="U15 players playing against Proline Academy">
           <img src="images/gallery 1.JPG" alt="U15 players competing against Proline Academy" class="ph-img" loading="lazy" decoding="async">
@@ -57,6 +57,11 @@
         <button class="gallery__item img-frame" data-label="images/gallery 12.JPG" data-full="images/gallery 12.JPG" data-caption="Our girls participating in a regional girls tournament">
           <img src="images/gallery 12.JPG" alt="Soccer Stars girls at a regional tournament" class="ph-img" loading="lazy" decoding="async">
         </button>
+        <template>
+          <button type="button" class="gallery__item img-frame" data-full="{{image}}" data-caption="{{title}}">
+            <img data-cms-image="{{image}}" alt="{{title}}" class="ph-img" loading="lazy" decoding="async">
+          </button>
+        </template>
       </div>
     </div>
 
@@ -73,5 +78,6 @@
   <div id="siteFooterMount"></div>
   <script src="js/layout.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/cms.js"></script>
 </body>
 </html>
